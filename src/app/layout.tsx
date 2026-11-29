@@ -11,8 +11,12 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 // Only fetched when Khmer glyphs are on the page.
 const khmer = Kantumruy_Pro({ subsets: ["khmer"], variable: "--font-khmer", preload: false });
 
-/** Must match BOOT_KEY in <BootOnce>. Runs before first paint so a returning visitor never sees the intro flash. */
-const BOOT_SCRIPT = `try{if(sessionStorage.getItem("vh-booted"))document.documentElement.classList.add("booted")}catch(e){}`;
+/**
+ * Must match BOOT_KEY in <BootOnce>. Runs before first paint so a returning visitor never sees the intro flash.
+ * First visits get "boot-wait": the boot screen holds on a "click to access" prompt (browsers only allow sound
+ * after a gesture). Without JavaScript the boot screen still plays and leaves on its own.
+ */
+const BOOT_SCRIPT = `try{var d=document.documentElement;if(sessionStorage.getItem("vh-booted"))d.classList.add("booted");else if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("boot-wait")}catch(e){}`;
 
 export const viewport: Viewport = { themeColor: "#050807", colorScheme: "dark" };
 

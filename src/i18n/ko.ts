@@ -15,6 +15,8 @@ export const ko: Dictionary = {
     close: "닫기",
     available: "채용 제안 환영",
     language: "언어",
+    soundOn: "효과음 켜기",
+    soundOff: "효과음 끄기",
     pending: "링크 준비 중",
     backToTop: "맨 위로",
     newTab: "새 탭에서 열림",

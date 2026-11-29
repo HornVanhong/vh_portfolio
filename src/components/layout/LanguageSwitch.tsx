@@ -27,6 +27,7 @@ export function LanguageSwitch({ lang, path, label, section }: Props) {
           scroll={!!section && section !== "home"}
           lang={l}
           hrefLang={l}
+          data-sound-click="glitch"
           aria-label={`${labels[l].short} – ${labels[l].name}`}
           aria-current={l === lang ? "true" : undefined}
           className={cn("grid h-10 min-w-9 sm:min-w-10 place-items-center", l === lang ? "bg-neon/15 text-neon" : "text-dim hover:text-ink")}

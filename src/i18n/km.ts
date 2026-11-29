@@ -15,6 +15,8 @@ export const km: Dictionary = {
     close: "បិទ",
     available: "បើកទទួលឱកាសការងារ",
     language: "ភាសា",
+    soundOn: "បើកសំឡេងបែបផែន",
+    soundOff: "បិទសំឡេងបែបផែន",
     pending: "រង់ចាំតំណ",
     backToTop: "ត្រឡប់ទៅខាងលើ",
     newTab: "បើកក្នុងផ្ទាំងថ្មី",

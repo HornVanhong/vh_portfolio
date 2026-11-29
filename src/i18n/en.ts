@@ -13,6 +13,8 @@ export const en = {
     close: "Close",
     available: "Open to opportunities",
     language: "Language",
+    soundOn: "Turn sound effects on",
+    soundOff: "Turn sound effects off",
     pending: "link pending",
     backToTop: "Back to top",
     newTab: "opens in a new tab",

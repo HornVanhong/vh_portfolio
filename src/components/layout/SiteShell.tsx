@@ -4,6 +4,7 @@ import type { Locale } from "@/types";
 import { ChatWidget } from "@/components/chat/ChatWidget";
 import { NeonCursor } from "@/components/ui/NeonCursor";
 import { PointerGlow } from "@/components/ui/PointerGlow";
+import { SoundEffects } from "@/components/ui/SoundEffects";
 import { Footer } from "./Footer";
 import { Navbar } from "./Navbar";
 
@@ -24,6 +25,7 @@ export function SiteShell({ lang, dict, path, children }: Props) {
       <ChatWidget lang={lang} t={dict.chat} />
       <PointerGlow />
       <NeonCursor />
+      <SoundEffects />
     </>
   );
 }

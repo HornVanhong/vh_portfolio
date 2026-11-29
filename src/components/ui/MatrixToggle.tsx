@@ -13,7 +13,7 @@ export function MatrixToggle({ on, off }: { on: string; off: string }) {
   const label = enabled ? off : on;
   const Icon = enabled ? Pause : Play;
   return (
-    <button type="button" onClick={() => setMatrix(!enabled)} aria-label={label} title={label} className="grid size-11 place-items-center text-dim transition-colors hover:text-neon">
+    <button type="button" data-sound-click="data" onClick={() => setMatrix(!enabled)} aria-label={label} title={label} className="grid size-11 place-items-center text-dim transition-colors hover:text-neon">
       <Icon size={16} aria-hidden />
     </button>
   );

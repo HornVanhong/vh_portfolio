@@ -28,12 +28,13 @@ export function ChatWidget({ lang, t }: { lang: Locale; t: Dictionary["chat"] })
         aria-expanded={open}
         aria-controls={used ? "chat-panel" : undefined}
         aria-label={open ? t.close : t.open}
+        data-sound-click={open ? "close" : "open"}
         onClick={() => {
           if (open) return close();
           setUsed(true);
           setOpen(true);
         }}
-        className="fixed bottom-5 right-5 z-40 grid size-14 place-items-center rounded-xl border border-neon bg-neon text-bg shadow-[0_0_28px_rgba(0,255,136,.45)] transition-colors hover:bg-[#5cffb3]"
+        className="fixed bottom-4 right-4 z-40 grid size-12 place-items-center rounded-xl sm:bottom-5 sm:right-5 sm:size-14 border border-neon bg-neon text-bg shadow-[0_0_28px_rgba(0,255,136,.45)] transition-colors hover:bg-[#5cffb3]"
       >
         {open ? <X aria-hidden /> : <Bot size={26} aria-hidden />}
       </button>

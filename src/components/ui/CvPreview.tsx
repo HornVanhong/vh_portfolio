@@ -30,7 +30,7 @@ export function CvPreview({ common, className, iconSize = 16 }: Props) {
 
   return (
     <>
-      <a href={profile.cv} target="_blank" rel="noopener" aria-haspopup="dialog" onClick={open} className={cn("btn", className)}>
+      <a href={profile.cv} target="_blank" rel="noopener" aria-haspopup="dialog" data-sound-click="open" onClick={open} className={cn("btn", className)}>
         <FileText size={iconSize} aria-hidden /> {common.viewCv}
       </a>
 
@@ -48,7 +48,7 @@ export function CvPreview({ common, className, iconSize = 16 }: Props) {
               <ExternalLink size={16} aria-hidden /> <span className="hidden sm:inline">{common.openNewTab}</span>
               <span className="sr-only sm:hidden">{common.openNewTab}</span>
             </a>
-            <button type="button" aria-label={common.close} onClick={() => dialog.current?.close()} className="grid size-10 place-items-center text-neon">
+            <button type="button" aria-label={common.close} data-sound-click="close" onClick={() => dialog.current?.close()} className="grid size-10 place-items-center text-neon">
               <X aria-hidden />
             </button>
           </div>

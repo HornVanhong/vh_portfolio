@@ -4,6 +4,7 @@ import { LoaderCircle, Send } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import type { Dictionary } from "@/i18n";
+import { playSound } from "@/lib/sound";
 import { contactSchema, type ContactInput } from "@/lib/validation";
 
 type Failure = "failed" | "network" | "limited" | "unavailable" | "invalid";
@@ -35,13 +36,16 @@ export function ContactForm({ t }: { t: Dictionary["contact"] }) {
         body: JSON.stringify({ ...values, website: honeypot.current?.value ?? "", elapsed: performance.now() - startedAt.current }),
       });
       if (response.ok) {
+        playSound("granted");
         reset();
         setSent(true);
         return;
       }
       const data = (await response.json().catch(() => ({}))) as { code?: string };
+      playSound("denied");
       setFailure(FAILURE_BY_CODE[data.code ?? ""] ?? "failed");
     } catch {
+      playSound("denied");
       setFailure("network");
     }
   }
@@ -71,7 +75,7 @@ export function ContactForm({ t }: { t: Dictionary["contact"] }) {
 
   return (
     // method="post" keeps typed details out of the URL if a submit happens before hydration.
-    <form noValidate method="post" onSubmit={(event) => void handleSubmit(submit)(event)} className="panel grid gap-5 p-6 md:p-9">
+    <form noValidate method="post" onSubmit={(event) => void handleSubmit(submit, () => playSound("denied"))(event)} className="panel grid gap-5 p-6 md:p-9">
       <div className="grid gap-5 sm:grid-cols-2">
         <div>{label("name")}<input type="text" autoComplete="name" maxLength={80} {...field("name")} />{error("name")}</div>
         <div>{label("email")}<input type="email" autoComplete="email" maxLength={254} {...field("email")} />{error("email")}</div>

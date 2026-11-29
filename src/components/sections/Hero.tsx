@@ -1,4 +1,4 @@
-import { BrainCircuit, CodeXml, LockKeyhole, Mail, Mouse, ShieldCheck, SquareTerminal } from "lucide-react";
+import { Mail, Mouse, SquareTerminal } from "lucide-react";
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { BootScreen } from "@/components/ui/BootScreen";
@@ -7,22 +7,18 @@ import { HackingSession } from "@/components/ui/HackingSession";
 import { MatrixBackground } from "@/components/ui/MatrixBackground";
 import { MatrixToggle } from "@/components/ui/MatrixToggle";
 import { Portrait } from "@/components/ui/Portrait";
+import { ProfileOrbit } from "@/components/ui/ProfileOrbit";
 import { SocialLinks } from "@/components/ui/SocialLinks";
-import { SystemStatus } from "@/components/ui/SystemStatus";
 import { Terminal } from "@/components/ui/Terminal";
 import { navigation } from "@/data/navigation";
 import { profile } from "@/data/profile";
+import { certificates } from "@/data/certificates";
+import { experience } from "@/data/experience";
 import { projects } from "@/data/projects";
 import { skillCategories } from "@/data/skills";
 import type { Dictionary } from "@/i18n";
 import type { Locale } from "@/types";
 
-const features = [
-  { key: "pentest", Icon: ShieldCheck, href: "#focus" },
-  { key: "research", Icon: LockKeyhole, href: "#skills" },
-  { key: "software", Icon: CodeXml, href: "#projects" },
-  { key: "ai", Icon: BrainCircuit, href: "#focus" },
-] as const;
 
 const WHOAMI = "whoami";
 
@@ -30,6 +26,14 @@ export function Hero({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const t = dict.hero;
   const [first = "", ...restName] = profile.displayName[lang].toUpperCase().split(" ");
   const [hello = "", ...restHello] = t.hello.split(" ");
+  const navLabel = (id: string) => navigation.find((n) => n.id === id)?.label[lang] ?? id;
+  // Live counts from the site's own data, each linking to its section.
+  const stats = [
+    { id: "projects", value: projects.length },
+    { id: "skills", value: skillCategories.reduce((n, c) => n + c.skills.length, 0) },
+    { id: "certificates", value: certificates.length },
+    { id: "experience", value: experience.length },
+  ].map((x) => ({ ...x, label: navLabel(x.id) }));
 
   return (
     <section id="home" aria-labelledby="hero-title">
@@ -45,7 +49,7 @@ export function Hero({ lang, dict }: { lang: Locale; dict: Dictionary }) {
         </div>
 
         <div className="relative mx-auto flex min-h-[calc(100svh-1.5rem)] max-w-[112rem] flex-col px-5 pb-1 pt-20 md:px-9">
-          <div className="grid flex-1 items-center gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
+          <div className="grid flex-1 items-center gap-8 lg:grid-cols-[minmax(0,1fr)_26rem] xl:grid-cols-[minmax(0,1fr)_31rem] 2xl:grid-cols-[minmax(0,1fr)_36rem] lg:items-center">
             <div className="boot min-w-0 lg:max-w-[46rem] lg:pt-3">
               <div className="font-mono text-sm leading-relaxed md:text-base">
                 <p className="text-green">root@vanhong:~$ <span className="typing text-ink" style={{ "--chars": `${WHOAMI.length}ch`, "--steps": WHOAMI.length } as CSSProperties}>{WHOAMI}</span></p>
@@ -54,7 +58,7 @@ export function Hero({ lang, dict }: { lang: Locale; dict: Dictionary }) {
               <h1 id="hero-title" className="mt-4">
                 <span className="block text-2xl font-semibold md:text-3xl"><span className="text-neon">{hello}</span> {restHello.join(" ")}</span>
                 <span className="mt-1 block text-[clamp(2.65rem,5.7vw,6.4rem)] font-bold leading-none md:whitespace-nowrap">
-                  <span className="glitch glitch-loop inline-block text-white [text-shadow:0_0_22px_rgba(255,255,255,.35)]" data-text={first}>{first}</span>{" "}
+                  <span data-sound="glitch" className="glitch glitch-loop inline-block text-white [text-shadow:0_0_22px_rgba(255,255,255,.35)]" data-text={first}>{first}</span>{" "}
                   <span className="hero-name">{restName.join(" ")}</span>
                 </span>
               </h1>
@@ -63,36 +67,22 @@ export function Hero({ lang, dict }: { lang: Locale; dict: Dictionary }) {
               </p>
               <p className="mt-4 font-display text-lg font-semibold text-neon [text-shadow:0_0_16px_rgba(0,255,136,.35)] md:text-xl 2xl:text-2xl">{t.headline}</p>
               <p className="mt-4 max-w-[38rem] font-mono text-[0.9375rem] leading-relaxed text-ink lg:max-w-[27rem] xl:max-w-[31rem] 2xl:max-w-[36rem]">{t.description}</p>
-              <div className="mt-6 grid gap-3 sm:flex sm:flex-wrap">
-                <a href="#projects" className="btn btn-primary"><SquareTerminal size={18} aria-hidden /> {t.work}</a>
+              <div className="mt-6 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
+                <a href="#projects" data-sound-click="confirm" className="btn btn-primary col-span-2"><SquareTerminal size={18} aria-hidden /> {t.work}</a>
                 <CvPreview common={dict.common} className="btn-neon" iconSize={18} />
                 <a href="#contact" className="btn btn-neon"><Mail size={18} aria-hidden /> {t.contact}</a>
               </div>
               <div className="mt-5 flex gap-3"><SocialLinks dict={dict} compact /></div>
             </div>
-            <div className="boot boot-side"><SystemStatus lang={lang} t={t} /></div>
+            <div className="boot boot-side order-first mx-auto w-full max-w-[19rem] sm:max-w-[26rem] lg:order-none lg:max-w-none"><ProfileOrbit variant="orbit3d" alt={t.portraitAlt} label={dict.projects.stack} status={profile.openToOpportunities ? dict.common.available : undefined} /></div>
           </div>
 
-          <div aria-hidden className="hero-scene-mobile relative -mx-5 mt-4 aspect-[7/5] md:-mx-9 lg:hidden">
+          <div aria-hidden className="hero-scene-mobile relative -mx-5 mt-4 hidden aspect-[7/5] md:-mx-9">
             <Image src="/images/art/operator.webp" alt="" fill loading="lazy" sizes="(min-width: 1024px) 1px, 100vw" className="object-cover" />
           </div>
 
-          <div className="boot boot-late relative mt-4 grid gap-4 xl:grid-cols-[1.45fr_1.5fr_1fr] xl:items-end xl:pr-16">
-            <HackingSession t={t} />
-            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 xl:gap-2">
-              {features.map(({ key, Icon, href }) => (
-                <li key={key}>
-                  <a href={href} className="cut group flex h-full min-h-28 flex-col items-center justify-center gap-2 px-2 py-4 text-center font-mono text-sm leading-tight text-neon">
-                    <Icon size={30} aria-hidden className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110 group-hover:drop-shadow-[0_0_10px_#00ff88]" />
-                    {t.features[key]}
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <figure className="cut p-5 font-mono text-sm text-neon">
-              <blockquote>“{t.quote}”</blockquote>
-              <figcaption className="mt-2 text-right text-ink">— {profile.displayName[lang]}</figcaption>
-            </figure>
+          <div className="boot boot-late relative mt-4">
+            <HackingSession t={t} stats={stats} />
           </div>
 
           <div className="flex items-center justify-center">
@@ -104,7 +94,7 @@ export function Hero({ lang, dict }: { lang: Locale; dict: Dictionary }) {
 
       <div id="identity" className="frame">
         <div className="wrap grid gap-6 py-10 md:grid-cols-[17rem_1fr] md:py-14">
-          <Portrait dict={dict} className="aspect-square md:aspect-auto md:min-h-72" />
+          <Portrait dict={dict} className="aspect-square max-md:hidden md:aspect-auto md:min-h-72" />
           <div className="min-w-0">
             <Terminal
               lang={lang}

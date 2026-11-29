@@ -18,7 +18,7 @@ export function About({ lang, dict }: { lang: Locale; dict: Dictionary }) {
     >
       <div className="grid gap-10">
         <Reveal className="order-last grid gap-5 sm:grid-cols-[16rem_1fr]">
-          <Portrait dict={dict} className="aspect-[4/5]" />
+          <Portrait dict={dict} className="mx-auto aspect-[4/5] w-full max-w-[15rem] sm:max-w-none" />
           <dl className="panel content-center p-6 font-mono text-sm sm:grid">
             {[
               [t.basedIn, profile.location[lang]],

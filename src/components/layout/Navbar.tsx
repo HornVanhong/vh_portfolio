@@ -4,7 +4,10 @@ import { CvPreview } from "@/components/ui/CvPreview";
 import { navigation } from "@/data/navigation";
 import { profile } from "@/data/profile";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
+import { SoundToggle } from "@/components/ui/SoundEffects";
+import { useEffect, useRef } from "react";
 import { useActiveSection } from "@/hooks/useActiveSection";
+import { canPlay, playSound } from "@/lib/sound";
 import type { Dictionary } from "@/i18n";
 import { cn, sectionHref } from "@/lib/utils";
 import type { Locale } from "@/types";
@@ -34,6 +37,13 @@ function HeaderLines() {
 export function Navbar({ lang, path, common, t }: Props) {
   const active = useActiveSection(ids, path === "") ?? (path === "" ? "home" : "projects");
 
+  // A scanner sweep each time a new section takes over the screen (not on first load).
+  const previous = useRef(active);
+  useEffect(() => {
+    if (previous.current !== active && canPlay()) playSound("scan");
+    previous.current = active;
+  }, [active]);
+
   return (
     <>
     <header className="glass fixed inset-x-0 top-0 z-50 border-b border-line">
@@ -47,6 +57,7 @@ export function Navbar({ lang, path, common, t }: Props) {
               <li key={item.id}>
                 <a
                   href={sectionHref(lang, item.id)}
+                  data-sound="nav"
                   aria-current={active === item.id ? "true" : undefined}
                   className={cn(
                     "relative flex h-16 items-center px-3 font-display text-[0.9375rem] font-medium transition-colors -outline-offset-4 after:absolute after:inset-x-2 after:bottom-3 after:h-0.5 min-[1500px]:px-4",
@@ -66,6 +77,7 @@ export function Navbar({ lang, path, common, t }: Props) {
               <span aria-hidden className="size-2 bg-neon" /> {common.available}
             </span>
           )}
+          <SoundToggle on={common.soundOn} off={common.soundOff} />
           <LanguageSwitch lang={lang} path={path} label={common.language} section={path === "" ? active : null} />
           <CvPreview common={common} className="btn-neon hidden min-h-10 md:inline-flex" iconSize={15} />
           <MobileMenu lang={lang} active={active} common={common} t={t} />

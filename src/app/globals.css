@@ -228,6 +228,15 @@
   .boot-line { opacity: 0; animation: line-show 0.01s linear forwards; }
   .boot-bar { width: 0; animation: bar-fill 1.1s cubic-bezier(0.6, 0, 0.2, 1) 0.2s forwards; }
   .boot-granted { opacity: 0; color: var(--color-neon); text-shadow: 0 0 24px var(--color-neon); animation: granted 0.5s steps(4) 1.3s forwards; }
+  .boot-prompt { display: none; }
+  /* Waiting for the visitor: the boot screen holds, takes clicks and shows the prompt instead of ACCESS GRANTED. */
+  html.boot-wait .boot-screen { animation: none; pointer-events: auto; cursor: pointer; }
+  html.boot-wait .boot-granted { animation: none; }
+  html.boot-wait .boot-prompt { display: block; animation: line-in 0.4s ease-out 1.4s backwards; }
+  /* Accepted: ACCESS GRANTED flashes, then the screen fades out while the voice speaks. */
+  html.boot-go .boot-screen { animation: boot-out 0.5s ease-in 2.3s forwards; }
+  html.boot-go .boot-granted { animation: granted 0.5s steps(4) 0.9s forwards; }
+  html.boot-go .boot-bar { width: 100%; animation: none; }
 
   /* ---------- CRT screen over the hero ---------- */
   .crt {
@@ -267,7 +276,125 @@
   .cursor-ring.is-down { width: 24px; height: 24px; margin: -12px 0 0 -12px; }
   .has-neon-cursor, .has-neon-cursor * { cursor: none !important; }
   .has-neon-cursor :is(input, textarea, select, [contenteditable]) { cursor: text !important; }
+
+  /* Hero profile orbit. Sized from its own width (cqi), so rings and marks scale together at every breakpoint. */
+  .profile-orbit { position: relative; container-type: inline-size; aspect-ratio: 1; width: 100%; margin-inline: auto; }
+  .profile-photo {
+    position: absolute; inset: 15%; overflow: hidden; border-radius: 9999px;
+    border: 2px solid var(--color-neon);
+    box-shadow: 0 0 0 5px rgba(0, 255, 136, 0.08), 0 0 24px rgba(0, 255, 136, 0.45), inset 0 0 18px rgba(0, 255, 136, 0.25);
+  }
+  .orbit-ring { --orbit-r: 43cqi; position: absolute; inset: 0; animation: orbit 60s linear infinite; will-change: transform; }
+  .orbit-slot {
+    position: absolute; left: 50%; top: 50%; width: 0; height: 0;
+    transform: rotate(var(--a)) translateX(var(--orbit-r)) rotate(calc(-1 * var(--a)));
+  }
+  .orbit-chip {
+    position: absolute; left: -4.5cqi; top: -4.5cqi; width: 9cqi; height: 9cqi; padding: 1.8cqi;
+    display: grid; place-items: center; border-radius: 9999px;
+    background: radial-gradient(circle at 30% 25%, rgba(0, 255, 136, 0.14), rgba(5, 8, 7, 0.94) 70%);
+    border: 1px solid rgba(0, 255, 136, 0.45);
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.18), inset 0 0 6px rgba(0, 255, 136, 0.12);
+    backdrop-filter: blur(3px);
+    /* Counter-spin so every mark stays upright while the ring turns. */
+    animation: orbit 60s linear infinite reverse;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .orbit-chip:hover { border-color: var(--color-neon); box-shadow: 0 0 18px rgba(0, 255, 136, 0.6); }
+  .orbit-chip > * { transition: transform 0.25s; }
+  .orbit-chip:hover > * { transform: scale(1.15); }
+  /* A neon arc sweeping around the photo; reduced motion leaves it parked as a static highlight. */
+  .photo-halo {
+    position: absolute; inset: calc(15% - 1.4cqi); border-radius: 9999px; padding: 0.7cqi;
+    background: conic-gradient(from var(--angle), transparent 0 55%, rgba(0, 255, 136, 0.15) 70%, var(--color-neon) 92%, #fff 96%, transparent 97%);
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    filter: drop-shadow(0 0 6px rgba(0, 255, 136, 0.7));
+    animation: spin 5s linear infinite;
+  }
+  .photo-scan {
+    position: absolute; inset: 0; border-radius: 9999px; pointer-events: none;
+    background: repeating-linear-gradient(0deg, rgba(0, 255, 136, 0.07) 0 1px, transparent 1px 4px);
+  }
+  .orbit-status {
+    position: absolute; left: 50%; top: 78%; transform: translate(-50%, -50%); z-index: 1;
+    display: flex; align-items: center; gap: 0.6em; white-space: nowrap;
+    padding: 0.45em 0.9em; border-radius: 9999px; font-family: var(--font-mono); font-size: max(9px, 2.5cqi); line-height: 1;
+    color: var(--color-neon); background: rgba(5, 8, 7, 0.85); border: 1px solid rgba(0, 255, 136, 0.55);
+    box-shadow: 0 0 14px rgba(0, 255, 136, 0.3); backdrop-filter: blur(4px);
+  }
+  /* Radar variant */
+  .radar-disc {
+    position: absolute; inset: 1%; border-radius: 9999px;
+    background: radial-gradient(circle, rgba(0, 255, 136, 0.1) 0 35%, rgba(5, 8, 7, 0.55) 70%, rgba(0, 255, 136, 0.06) 100%);
+  }
+  .radar-sweep {
+    position: absolute; inset: 1%; border-radius: 9999px;
+    background: conic-gradient(from var(--angle), transparent 0deg, rgba(0, 255, 136, 0.04) 25deg, rgba(0, 255, 136, 0.32) 69deg, #00ff88 70deg, transparent 70.6deg);
+    animation: spin 4s linear infinite;
+  }
+  .radar-blip { animation: blip 4s ease-out infinite; }
+  .profile-orbit[data-variant="radar"] .profile-photo {
+    box-shadow: 0 0 0 0.9cqi var(--color-bg), 0 0 0 1.25cqi rgba(0, 255, 136, 0.65), 0 0 34px rgba(0, 255, 136, 0.35), inset 0 0 18px rgba(0, 255, 136, 0.25);
+  }
+  .profile-orbit[data-variant="radar"] .orbit-chip {
+    border-radius: 28%; background: rgba(5, 8, 7, 0.9); border-color: rgba(0, 255, 136, 0.6);
+    box-shadow: 0 0 0 0.45cqi rgba(5, 8, 7, 0.9), 0 0 12px rgba(0, 255, 136, 0.25);
+  }
+  /* 3D tilted orbit variant: positions come from sin/cos of an animated angle, so depth (scale, opacity, z-index) follows each icon around. */
+  .profile-orbit[data-variant="orbit3d"] .profile-photo { inset: 13%; z-index: 2; }
+  .profile-orbit[data-variant="orbit3d"] .orbit-status { top: 93%; z-index: 4; }
+  .orbit3d-glow {
+    position: absolute; inset: 4%; border-radius: 9999px;
+    /* Dark core first, so the hero artwork behind does not show through the orbit. */
+    background:
+      radial-gradient(circle, rgba(0, 255, 136, 0.18) 0 30%, rgba(0, 255, 136, 0.04) 55%, transparent 70%),
+      radial-gradient(circle, rgba(5, 8, 7, 0.92) 0 52%, rgba(5, 8, 7, 0.6) 62%, transparent 72%);
+  }
+  .tilt-ring { position: absolute; inset: 0; animation: orbit-t var(--dur) linear infinite var(--dir); }
+  .tilt-item {
+    --p: calc(var(--orbit-t) + var(--a));
+    --s: sin(var(--p));
+    position: absolute; left: 50%; top: 56%; width: 0; height: 0;
+    transform: rotate(var(--tilt)) translate(calc(cos(var(--p)) * 46cqi), calc(var(--s) * 17cqi)) rotate(calc(-1 * var(--tilt))) scale(calc(0.78 + 0.22 * var(--s)));
+    opacity: calc(0.55 + 0.45 * var(--s));
+    z-index: calc(1 + 2 * round(up, max(var(--s), 0), 1));
+  }
+  .tilt-item .orbit-chip { animation: none; }
+  .profile-orbit:hover .tilt-ring { animation-play-state: paused; }
+  .orbit-flow { animation: flow 3s linear infinite; }
+  /* Hero bottom row: quiet glass cards. */
+  .glass-card {
+    position: relative; border-radius: 0.875rem;
+    background: linear-gradient(180deg, rgba(16, 26, 20, 0.78), rgba(5, 8, 7, 0.78));
+    border: 1px solid rgba(0, 255, 136, 0.16);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(8px);
+    transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+  }
+  a.glass-card:hover { border-color: rgba(0, 255, 136, 0.55); box-shadow: 0 8px 28px -12px rgba(0, 255, 136, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06); transform: translateY(-2px); }
+  /* Session network map: links and nodes come online in step with the log, then packets keep flowing. */
+  .net-link, .net-node { animation: net-in 0.5s ease-out var(--d) backwards; }
+  .net-packet { stroke-dasharray: 5 95; stroke-dashoffset: 100; filter: drop-shadow(0 0 3px #00ff88); animation: net-packet 2.6s linear infinite; }
+  .net-home-ring { transform-box: fill-box; transform-origin: center; animation: net-ring 2s ease-out infinite; }
+  /* Counts up from zero via an animatable integer; with motion reduced it simply shows the final value. */
+  .stat-count { counter-reset: n var(--n); animation: count-up 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d) backwards; }
+  .stat-count::before { content: counter(n); }
+  .session-progress { width: 0; animation: bar-fill var(--len) ease-out var(--start) forwards; }
+  .orbit-ticks { transform-box: view-box; transform-origin: center; animation: orbit 120s linear infinite reverse; }
+  .profile-orbit:hover :is(.orbit-ring, .orbit-chip) { animation-play-state: paused; }
+  .orbit-dash { transform-box: view-box; transform-origin: center; animation: orbit 90s linear infinite; }
 }
+
+@property --orbit-t { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+@keyframes orbit-t { to { --orbit-t: 360deg; } }
+@keyframes flow { to { stroke-dashoffset: -13; } }
+@property --n { syntax: "<integer>"; inherits: false; initial-value: 0; }
+@keyframes count-up { from { --n: 0; } }
+@keyframes net-in { from { opacity: 0; } }
+@keyframes net-packet { to { stroke-dashoffset: 0; } }
+@keyframes net-ring { from { transform: scale(1); opacity: 1; } to { transform: scale(2.6); opacity: 0; } }
+@keyframes blip { 0%, 100% { opacity: 0; } 8% { opacity: 1; } 60% { opacity: 0.15; } }
+@keyframes orbit { to { transform: rotate(360deg); } }
 
 @property --angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 @keyframes spin { to { --angle: 360deg; } }
@@ -315,7 +442,14 @@
     transition-duration: 0.01ms !important;
   }
   .boot-screen, .cursor-dot, .cursor-ring { display: none; }
+  .session-progress { width: 100%; }
+  a.glass-card:hover { transform: none; }
   .panel-hover { transform: none; }
+}
+
+/* While the boot screen waits, hold every other animation (including its start delay) until the visitor enters. */
+@media (prefers-reduced-motion: no-preference) {
+  html.boot-wait:has(.boot-screen) body *:not(.boot-screen, .boot-screen *) { animation-play-state: paused; }
 }
 
 /* After the first boot (set by <BootOnce>, remembered per browser session), reloads and language switches skip the intro. */
