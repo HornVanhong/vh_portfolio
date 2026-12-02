@@ -368,6 +368,29 @@
   .tilt-item .orbit-chip { animation: none; }
   .profile-orbit:hover .tilt-ring { animation-play-state: paused; }
   .orbit-flow { animation: flow 3s linear infinite; }
+  /* Security focus: per-card accent (--accent set inline), scan line over the art, rows that light up on hover. */
+  .focus-art { background: radial-gradient(ellipse at 50% 60%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%); }
+  .focus-scan {
+    position: absolute; inset-inline: 0; top: 0; height: 2px; pointer-events: none;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    box-shadow: 0 0 14px var(--accent); opacity: 0.7;
+    animation: focus-scan 3.6s ease-in-out infinite alternate;
+  }
+  .focus-panel { background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 7%, transparent), rgba(5, 8, 7, 0.92) 55%); }
+  .focus-swap { animation: focus-swap 0.45s ease-out; }
+  .focus-row { transition: border-color 0.2s, background-color 0.2s, transform 0.2s; }
+  .focus-row:hover { border-color: color-mix(in srgb, var(--accent) 55%, transparent); background: color-mix(in srgb, var(--accent) 8%, transparent); transform: translateY(-2px); }
+
+  /* Education roadmap: snap scrolling on phones, and a packet of light travelling along the road. */
+  .roadmap-scroll { scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: rgba(0, 255, 136, 0.4) transparent; }
+  .roadmap-packet {
+    position: absolute; top: -1px; left: 0; width: 5rem; height: 3px; border-radius: 9999px;
+    background: linear-gradient(90deg, transparent, #fff, var(--color-neon));
+    box-shadow: 0 0 12px var(--color-neon);
+    animation: roadmap-packet 4.5s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+  }
+  .roadmap-card { background: radial-gradient(circle at 0% 0%, rgba(0, 255, 136, 0.1), transparent 55%), rgba(6, 14, 10, 0.9); }
+
   /* Hero bottom row: quiet glass cards. */
   .glass-card {
     position: relative; border-radius: 0.875rem;
@@ -399,6 +422,9 @@
 @keyframes net-in { from { opacity: 0; } }
 @keyframes net-packet { to { stroke-dashoffset: 0; } }
 @keyframes net-ring { from { transform: scale(1); opacity: 1; } to { transform: scale(2.6); opacity: 0; } }
+@keyframes focus-swap { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes focus-scan { from { top: 0; } to { top: calc(100% - 2px); } }
+@keyframes roadmap-packet { from { left: 0; opacity: 0; } 10%, 85% { opacity: 1; } to { left: calc(100% - 5rem); opacity: 0; } }
 @keyframes blip { 0%, 100% { opacity: 0; } 8% { opacity: 1; } 60% { opacity: 0.15; } }
 @keyframes orbit { to { transform: rotate(360deg); } }
 

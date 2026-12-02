@@ -31,16 +31,23 @@ export const education: TimelineEntry[] = [
     logo: "/images/logos/ANT.png",
     title: { en: "Cybersecurity Training", km: "ការបណ្តុះបណ្តាលសន្តិសុខសាយប័រ", ko: "사이버보안 교육" },
     period: null,
-    points: [{ en: "MPTC scholarship-supported training", km: "ការបណ្តុះបណ្តាលក្រោមអាហារូបករណ៍ MPTC", ko: "MPTC 장학금 지원 교육" }],
+    points: [
+      { en: "MPTC scholarship-supported training", km: "ការបណ្តុះបណ្តាលក្រោមអាហារូបករណ៍ MPTC", ko: "MPTC 장학금 지원 교육" },
+      { en: "Completed the Penetration Testing course (Aug 2026)", km: "បានបញ្ចប់វគ្គ Penetration Testing (សីហា ២០២៦)", ko: "모의해킹(Penetration Testing) 과정 수료 (2026년 8월)" },
+      { en: "Hands-on labs in finding and testing security weaknesses", km: "ការអនុវត្តក្នុងមន្ទីរពិសោធន៍ ស្វែងរក និងសាកល្បងចំណុចខ្សោយសន្តិសុខ", ko: "보안 취약점 탐색 및 테스트 실습" },
+    ],
     skills: [],
   },
   {
     id: "rupp",
     org: "Royal University of Phnom Penh",
     logo: "/images/logos/Rupp_logo.webp",
-    title: { en: "Computer Science", km: "វិទ្យាសាស្ត្រកុំព្យូទ័រ", ko: "컴퓨터과학" },
-    period: null, // Add dates and graduation status from the verified CV.
-    points: [],
+    title: { en: "Bachelor of Computer Science", km: "បរិញ្ញាបត្រវិទ្យាសាស្ត្រកុំព្យូទ័រ", ko: "컴퓨터과학 학사" },
+    period: null, // Add the study years here when ready, e.g. same("2020 – 2024").
+    points: [
+      { en: "Graduated", km: "បានបញ្ចប់ការសិក្សា", ko: "졸업" },
+      { en: "Foundation in programming, algorithms and computer systems", km: "មូលដ្ឋានគ្រឹះផ្នែកសរសេរកម្មវិធី ក្បួនដោះស្រាយ និងប្រព័ន្ធកុំព្យូទ័រ", ko: "프로그래밍, 알고리즘, 컴퓨터 시스템 기초" },
+    ],
     skills: [],
   },
 ];
