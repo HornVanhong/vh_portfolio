@@ -3,8 +3,11 @@ import type { CSSProperties } from "react";
 import { toolIcons } from "@/data/tools";
 import { cn } from "@/lib/utils";
 
-/** Full-width square crop of VH_Profile.png (hair to tie), used only here; profile.photo (used elsewhere) is left unchanged. */
-const ORBIT_PHOTO = "/images/profle/VH_Profile_square.jpg";
+/**
+ * VH_Profile.png with the blue studio background keyed out (transparent WebP, same hair-to-tie square crop).
+ * The circle's own dark neon backdrop shows through. Used only here; profile.photo (used elsewhere) is unchanged.
+ */
+const ORBIT_PHOTO = "/images/profle/VH_Profile_cutout.webp";
 
 /** No Node.js mark ships in public/images/tools, so it is drawn inline. */
 const NodeMark = () => (

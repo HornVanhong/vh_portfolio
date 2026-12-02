@@ -283,6 +283,12 @@
     position: absolute; inset: 15%; overflow: hidden; border-radius: 9999px;
     border: 2px solid var(--color-neon);
     box-shadow: 0 0 0 5px rgba(0, 255, 136, 0.08), 0 0 24px rgba(0, 255, 136, 0.45), inset 0 0 18px rgba(0, 255, 136, 0.25);
+    /* Backdrop behind the cut-out photo: a soft neon glow behind the head over a faint grid. */
+    background:
+      radial-gradient(circle at 50% 38%, rgba(0, 255, 136, 0.28), rgba(0, 255, 136, 0.06) 45%, transparent 70%),
+      repeating-linear-gradient(0deg, rgba(0, 255, 136, 0.07) 0 1px, transparent 1px 22px),
+      repeating-linear-gradient(90deg, rgba(0, 255, 136, 0.07) 0 1px, transparent 1px 22px),
+      #04100a;
   }
   .orbit-ring { --orbit-r: 43cqi; position: absolute; inset: 0; animation: orbit 60s linear infinite; will-change: transform; }
   .orbit-slot {
